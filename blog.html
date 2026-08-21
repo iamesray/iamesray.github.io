@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Esra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-logo" href="index.html">esra</a>
+    <div class="nav-links">
+      <a href="index.html#platformlar">Sosyal</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#hakkimda">Hakkımda</a>
+    </div>
+  </div>
+</nav>
+
+<section class="block" style="border-bottom:none; padding-bottom:0;">
+  <div class="wrap" id="blog-content"></div>
+</section>
+
+<footer class="wrap">
+  <div class="foot-logo">esra</div>
+  <div class="foot-links">
+    <a href="https://www.youtube.com/@iamesray" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/iamesray" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@iamesrayy" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</footer>
+
+<script src="posts.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('post');
+  const container = document.getElementById('blog-content');
+
+  function renderList() {
+    document.title = "Blog — Esra";
+    container.innerHTML = `
+      <div class="block-head">
+        <h2>Blog</h2>
+        <span class="tag">${POSTS.length} yazı</span>
+      </div>
+      <div class="post-list-full">
+        ${POSTS.map(formatPostRowHTML).join('')}
+      </div>
+    `;
+  }
+
+  function renderSingle(post) {
+    document.title = post.title + " — Esra";
+    container.innerHTML = `
+      <a class="back-link" href="blog.html">← Tüm yazılar</a>
+      <article class="post-single">
+        <div class="date">${post.date}</div>
+        <h1>${post.title}</h1>
+        <div class="body">
+          ${post.body.map(p => `<p>${p}</p>`).join('')}
+        </div>
+      </article>
+    `;
+  }
+
+  const found = slug ? POSTS.find(p => p.slug === slug) : null;
+  if (found) {
+    renderSingle(found);
+  } else {
+    renderList();
+  }
+</script>
+</body>
+</html>
